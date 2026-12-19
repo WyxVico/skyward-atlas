@@ -1,5 +1,9 @@
 # Skyward Atlas — 36 Rings · 3 Routes · 4 Liveries · One Runway Home
 
+[![make.fun · best-flight-game-20261219-1200](https://make.fun/badge/best-flight-game-20261219-1200.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261219-1200/WyxVico/skyward-atlas/rank.svg)](https://make.fun/bounty/best-flight-game-20261219-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+[![reward](https://make.fun/badge/best-flight-game-20261219-1200/WyxVico/skyward-atlas/reward.svg)](https://make.fun/bounty/best-flight-game-20261219-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261219-1200)
+
 [![make.fun bounty](https://img.shields.io/badge/make.fun-best--flight--game-ffd166)](https://make.fun/bounty/best-flight-game-20261219-1200)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Node](https://img.shields.io/badge/node-22%2B-brightgreen)](#run-it)
