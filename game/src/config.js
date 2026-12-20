@@ -1,8 +1,8 @@
 // config.js — every tunable number and palette for Skyward Atlas in one place.
-// Skyward Atlas: 3 routes, 36 rings, 4 liveries, day / sunset / night skies.
+// Skyward Atlas: 4 routes, 48 rings, 4 liveries, 12 feats, dawn / sunset / night / storm skies.
 
 export const GAME_TITLE = 'SKYWARD ATLAS';
-export const GAME_SUBTITLE = '36 Rings · 3 Routes · 4 Liveries · One Runway Home';
+export const GAME_SUBTITLE = '48 Rings · 4 Routes · 4 Liveries · 12 Feats · One Runway Home';
 
 export const FLIGHT_LIMITS = {
   minSpeedKt: 62,          // below this the wing stalls
@@ -49,6 +49,14 @@ export const SKY_PALETTES = {
     fog: 'rgba(30,50,80,', cloud: 'rgba(40,58,86,', cloudShade: 'rgba(18,28,48,',
     ambient: 0.55, night: 1,
   },
+  storm: {
+    skyTop: '#22303e', skyMid: '#46586a', skyLow: '#8fa3ad', horizon: '#c3cfc9',
+    sun: '#f2f4e8', sunGlow: 'rgba(210,225,215,0.45)', sea: '#2c4a5a', seaDeep: '#1f3644',
+    sand: '#b7ad94', fieldA: '#54683f', fieldB: '#5f7447', fieldC: '#485c38',
+    forest: '#2c4a34', rock: '#4c5058', snow: '#dde5ea', city: '#6b7480',
+    fog: 'rgba(160,175,180,', cloud: 'rgba(120,135,150,', cloudShade: 'rgba(70,85,100,',
+    ambient: 0.72, night: 0.35,
+  },
 };
 
 export const SCORE_VALUES = {
@@ -68,7 +76,7 @@ export const KEY_HELP_LINES = [
   'SHIFT / CTRL   throttle up / down',
   'SPACE   drop cargo      B   boost',
   'Mouse   steer (move to bank & pitch)',
-  '1 2 3   route      Q / E   livery',
+  '1 2 3 4   route      Q / E   livery',
   'P pause · M mute · R restart · H help',
 ];
 

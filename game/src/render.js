@@ -2,7 +2,7 @@
 // Order: sky, ground, runway, objects, rings, clouds, effects, aircraft, HUD.
 
 import { GAME_TITLE, GAME_SUBTITLE, LIVERY_FLEET, clamp } from './config.js';
-import { MISSIONS } from './missions.js';
+import { MISSIONS, FEATS, earnedFeats } from './missions.js';
 import {
   makeProjector, drawSkyAndSun, drawGroundTerrain, drawCloudLayer,
   drawWorldObjects, drawCargoTargetMarker, drawTargetRings,
@@ -67,8 +67,8 @@ export function renderFlightHud(ctx, state, width, height) {
   }
 }
 
-const ROUTE_ICONS = ['☀', '⛰', '☾'];
-const ROUTE_TAGS = ['DAWN · COAST', 'SUNSET · SNOW RIDGE', 'NIGHT · CITY LIGHTS'];
+const ROUTE_ICONS = ['☀', '⛰', '☾', '⛈'];
+const ROUTE_TAGS = ['DAWN · COAST', 'SUNSET · SNOW RIDGE', 'NIGHT · CITY LIGHTS', 'STORM · SQUALL LINE'];
 
 export function renderTitleScreen(ctx, state, width, height) {
   renderScene(ctx, state, width, height);
@@ -92,7 +92,7 @@ export function renderTitleScreen(ctx, state, width, height) {
   ctx.fillText(GAME_SUBTITLE, width / 2, 142);
 
   // Scale chips: the numbers that sell the size of the game.
-  const chips = ['36 TARGET RINGS', '3 ROUTES', '4 LIVERIES', '1,000+ WORLD OBJECTS', 'CARGO DROPS', 'SCORED LANDINGS'];
+  const chips = ['48 TARGET RINGS', '4 ROUTES', '4 LIVERIES', '12 FEATS', '1,000+ WORLD OBJECTS', 'CARGO DROPS', 'SCORED LANDINGS'];
   ctx.font = '900 14.5px system-ui, sans-serif';
   const chipWidths = chips.map((c) => ctx.measureText(c).width + 30);
   const totalChipW = chipWidths.reduce((a, b) => a + b, 0) + (chips.length - 1) * 10;
@@ -105,9 +105,9 @@ export function renderTitleScreen(ctx, state, width, height) {
   });
 
   // Route cards.
-  const cardW = Math.min(352, width * 0.29), cardH = 196;
-  const gap = 22;
-  const cardsX = width / 2 - (cardW * 3 + gap * 2) / 2;
+  const cardW = Math.min(292, width * 0.235), cardH = 196;
+  const gap = 18;
+  const cardsX = width / 2 - (cardW * MISSIONS.length + gap * (MISSIONS.length - 1)) / 2;
   const cardsY = height - cardH - 118;
   MISSIONS.forEach((mission, i) => {
     const x = cardsX + i * (cardW + gap);
@@ -118,8 +118,8 @@ export function renderTitleScreen(ctx, state, width, height) {
       ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.roundRect(x, cardsY, cardW, cardH, 18); ctx.stroke();
     }
-    ctx.font = '900 30px system-ui, sans-serif';
-    ctx.fillStyle = ['#ffb347', '#ff8c5a', '#bfe3ff'][i];
+    ctx.font = '900 25px system-ui, sans-serif';
+    ctx.fillStyle = ['#ffb347', '#ff8c5a', '#bfe3ff', '#9fd8c9'][i];
     ctx.fillText(`${ROUTE_ICONS[i]}  ${i + 1}. ${mission.name}`, x + cardW / 2, cardsY + 44);
     ctx.font = '900 13px system-ui, sans-serif';
     ctx.fillStyle = '#8fd8d2';
@@ -189,7 +189,7 @@ export function renderResultsScreen(ctx, state, width, height) {
   renderFlightHud(ctx, state, width, height);
   ctx.fillStyle = 'rgba(5,10,20,0.42)';
   ctx.fillRect(0, 0, width, height);
-  const w = 620, h = 470, x = width / 2 - w / 2, y = height / 2 - h / 2;
+  const w = 680, h = 503, x = width / 2 - w / 2, y = height / 2 - h / 2;
   panel(ctx, x, y, w, h, 22, 'rgba(8,14,25,0.94)');
   ctx.textAlign = 'center';
   const crashed = state.phase === 'crashed';
@@ -218,6 +218,9 @@ export function renderResultsScreen(ctx, state, width, height) {
     rows.push(['Landing grade',
       `${state.landing.grade} · sink ${Math.abs(Math.round(state.landing.sinkFpm))} fpm · ${Math.abs(Math.round(state.landing.centreOffsetM))} m off centre`]);
   }
+  const feats = earnedFeats(state);
+  rows.push([`Feats earned (${feats.length}/${FEATS.length})`,
+    feats.length ? feats.slice(0, 3).map((f) => f.name).join(' · ') + (feats.length > 3 ? ` +${feats.length - 3}` : '') : 'none yet']);
   rows.forEach(([name, value], i) => {
     const ry = y + 212 + i * 33;
     ctx.font = '700 17px system-ui, sans-serif';
@@ -232,7 +235,7 @@ export function renderResultsScreen(ctx, state, width, height) {
   ctx.save(); ctx.globalAlpha = pulse;
   ctx.font = '900 21px system-ui, sans-serif';
   ctx.fillStyle = '#ffd166';
-  ctx.fillText('ENTER fly again · 1/2/3 change route · Q/E livery', width / 2, y + h - 30);
+  ctx.fillText('ENTER fly again · 1/2/3/4 change route · Q/E livery', width / 2, y + h - 30);
   ctx.restore();
 }
 

@@ -1,4 +1,4 @@
-// missions.js — the three routes: Coastal Dawn, Alpine Dusk and Night Mail.
+// missions.js — the four routes: Coastal Dawn, Alpine Dusk, Night Mail, Storm Courier.
 // Each route is 12 rings threaded through waypoints, then a scored runway landing.
 
 import { seededRandom } from './config.js';
@@ -42,6 +42,19 @@ export const MISSIONS = [
     cargoTarget: { x: 620, z: -2050, label: 'City Depot' },
     runway: { x: 1550, z: -8850, heading: 20, length: 1950, width: 94, name: 'RWY 02 · Night Mail Field' },
     windBase: 8, gustStrength: 0.7, cloudCover: 0.35,
+  },
+  {
+    id: 'storm', name: 'Storm Courier', sky: 'storm', parSeconds: 235,
+    brief: 'Thread the squall line, drop medicine on the island clinic, land through the gusts.',
+    start: { x: -2100, z: 3200, alt: 580, heading: 26, speed: 184 },
+    waypoints: [
+      [-1350, 2050, 640], [-420, 1200, 720], [560, 420, 800], [1480, -380, 860],
+      [1900, -1400, 820], [1280, -2400, 760], [300, -3200, 700], [-640, -4000, 660],
+      [-1180, -4950, 620], [-620, -5900, 580], [320, -6600, 540], [1080, -7350, 470],
+    ],
+    cargoTarget: { x: 980, z: -2920, label: 'Island Clinic' },
+    runway: { x: 1500, z: -8900, heading: 22, length: 1950, width: 94, name: 'RWY 02 · Stormhaven Strip' },
+    windBase: 17, gustStrength: 1.6, cloudCover: 0.85,
   },
 ];
 
@@ -113,4 +126,24 @@ export function computeStars(state) {
   if (ringRatio >= 0.95 && state.landing && state.landing.stars >= 2) stars = 3;
   if (state.phase === 'crashed') stars = Math.min(stars, 1);
   return stars;
+}
+
+// 12 feats: named achievements judged from the finished flight's own numbers.
+export const FEATS = [
+  { id: 'first-ring', name: 'First Thread', test: (s) => s.ringsHit >= 1 },
+  { id: 'half-course', name: 'Half the Atlas', test: (s) => s.ringsHit >= 6 },
+  { id: 'clean-sweep', name: 'Clean Sweep', test: (s) => s.ringsHit >= s.rings.length },
+  { id: 'dead-centre', name: 'Dead Centre', test: (s) => s.ringsCentred >= 1 },
+  { id: 'sharpshooter', name: 'Ring Sharpshooter', test: (s) => s.ringsCentred >= 4 },
+  { id: 'combo', name: 'Combo Pilot', test: (s) => s.bestCombo >= 2.5 },
+  { id: 'max-combo', name: 'Unbroken Chain', test: (s) => s.bestCombo >= 3.5 },
+  { id: 'cargo', name: 'Cargo Delivered', test: (s) => s.cargo.scored >= 1 },
+  { id: 'all-cargo', name: 'Full Manifest', test: (s) => s.cargo.scored >= 3 },
+  { id: 'smooth', name: 'Greased It', test: (s) => !!s.landing && (s.landing.grade === 'SMOOTH' || s.landing.grade === 'PERFECT') },
+  { id: 'perfect', name: 'Perfect Touchdown', test: (s) => !!s.landing && s.landing.grade === 'PERFECT' },
+  { id: 'under-par', name: 'Ahead of Schedule', test: (s) => s.phase === 'finished' && s.elapsed > 0 && s.elapsed <= s.mission.parSeconds },
+];
+
+export function earnedFeats(state) {
+  return FEATS.filter((f) => { try { return f.test(state); } catch { return false; } });
 }

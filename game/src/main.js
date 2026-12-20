@@ -1,5 +1,5 @@
 // main.js — boot, game loop, screen flow and wiring between input, physics,
-// audio and rendering. Skyward Atlas: 36 rings, 3 routes, 4 liveries.
+// audio and rendering. Skyward Atlas: 48 rings, 4 routes, 4 liveries, 12 feats.
 
 import { LIVERY_FLEET } from './config.js';
 import { MISSIONS, createGameState, resetForMission } from './missions.js';
@@ -80,7 +80,7 @@ function handlePressedKeys() {
     if (code === 'KeyH') { state.showHelp = !state.showHelp; continue; }
     if (code === 'KeyQ') { cycleLivery(-1); continue; }
     if (code === 'KeyE') { cycleLivery(1); continue; }
-    if (code === 'Digit1' || code === 'Digit2' || code === 'Digit3') {
+    if (code === 'Digit1' || code === 'Digit2' || code === 'Digit3' || code === 'Digit4') {
       const index = Number(code.slice(-1)) - 1;
       if (state.phase === 'title') selectRouteOnTitle(index);
       else startRoute(index);
@@ -91,9 +91,9 @@ function handlePressedKeys() {
         if (code === 'PointerDown') {
           // Clicking a route card starts that route.
           const cardH = 196, cardsY = viewHeight - cardH - 118;
-          const cardW = Math.min(352, viewWidth * 0.29), gap = 22;
-          const cardsX = viewWidth / 2 - (cardW * 3 + gap * 2) / 2;
-          for (let i = 0; i < 3; i++) {
+          const cardW = Math.min(292, viewWidth * 0.235), gap = 18;
+          const cardsX = viewWidth / 2 - (cardW * MISSIONS.length + gap * (MISSIONS.length - 1)) / 2;
+          for (let i = 0; i < MISSIONS.length; i++) {
             const x = cardsX + i * (cardW + gap);
             if (input.clickX >= x && input.clickX <= x + cardW
               && input.clickY >= cardsY && input.clickY <= cardsY + cardH) {

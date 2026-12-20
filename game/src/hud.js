@@ -33,7 +33,7 @@ export function drawTopBar(ctx, state, width) {
   panel(ctx, 14, 12, width - 28, 52, 14);
   const mission = state.mission;
   label(ctx, `${mission.name.toUpperCase()}`, 30, 34, 19, '#ffffff', 'left', 900);
-  label(ctx, `36 RINGS · 3 ROUTES · ${LIVERY_FLEET[state.liveryIndex].name.toUpperCase()}`, 30, 54, 11.5, '#8fd8d2', 'left', 800);
+  label(ctx, `48 RINGS · 4 ROUTES · 12 FEATS · ${LIVERY_FLEET[state.liveryIndex].name.toUpperCase()}`, 30, 54, 11.5, '#8fd8d2', 'left', 800);
   const stats = [
     ['SCORE', state.score.toLocaleString('en-US')],
     ['RINGS', `${state.ringsHit}/${state.rings.length}`],

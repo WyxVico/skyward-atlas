@@ -47,8 +47,8 @@ export function makeProjector(state, width, height) {
   return { project, cameraToWorld, focal, cx, cy, horizonY: cy, fwdVec, rightVec, width, height };
 }
 
-const SUN_BEARING = { dawn: 96, sunset: 266, night: 148 };
-const SUN_ELEVATION = { dawn: 13, sunset: 6, night: 26 };
+const SUN_BEARING = { dawn: 96, sunset: 266, night: 148, storm: 210 };
+const SUN_ELEVATION = { dawn: 13, sunset: 6, night: 26, storm: 18 };
 
 export function drawSkyAndSun(ctx, state, proj) {
   const pal = SKY_PALETTES[state.mission.sky];

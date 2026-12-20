@@ -437,7 +437,7 @@ export function drawHeroAircraft(ctx, state, width, height) {
     ctx.translate(side * 21.5 * u, 92 * u);
     ctx.rotate(side * Math.PI / 2);
     ctx.textAlign = 'center';
-    ctx.fillText('SKY·36', 0, 3 * u);
+    ctx.fillText('SKY·48', 0, 3 * u);
     ctx.restore();
   }
 
